@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bolivia Salud IA: panel web + base de datos SQLite + modelo Random Forest.
+"""Cronostico: panel web + base de datos SQLite + modelo Random Forest.
 Uso: python app.py   (abre http://127.0.0.1:8000)"""
 import json, sqlite3, threading, webbrowser
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler

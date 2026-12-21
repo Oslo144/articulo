@@ -18,7 +18,7 @@ SNIS-VE: 2017-2019 y 2024. SUIS: 2026. No hay datos de 2016, 2020-2023 ni 2025.
 - 2019: Parte epidemiologico anio 13 SE45 (grafico canal endemico) (45 semanas)
 - 2024: Boletin epidemiologico SE27/2024 (canal endemico) (27 semanas)
 - 2026: Boletin 9/2026 (comparativo) (2 semanas)
-- 2026: Boletines SE21-40/2026 (SUIS) (22 semanas)
+- 2026: Boletines SE19-40/2026 (SUIS) (22 semanas)
 - 2026: Prensa (eju.tv, vision360) citando boletin SE41 (1 semanas)
 
 ## Semanas con nota
@@ -46,3 +46,7 @@ La media de 2026 (SUIS) queda dentro del rango de los años SNIS-VE. Esto **no d
 ## Rezagos en series discontinuas
 Los rezagos se calculan solo dentro de cada año, sobre una rejilla de semanas: un hueco produce un vacío y la fila se descarta.
 Comprobación: **0 filas** usan rezagos que cruzan un hueco o un cambio de año.
+Consecuencia: como rezagos y horizontes no cruzan el cambio de año, no se evalúan las transiciones diciembre-enero.
+
+## Procedencia de los valores
+Los valores provienen de boletines publicados (gráficos de canal endémico en 2017, 2019 y 2024; resumen semanal en 2018; boletines SUIS en 2026), no de una base de microdatos; pueden contener errores de transcripción. Las semanas con discrepancia se contrastaron con las variaciones porcentuales publicadas (ver notas). No se pudo confirmar que la definición de caso del SUIS sea idéntica a la del SNIS-VE.

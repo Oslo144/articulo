@@ -42,7 +42,12 @@ def informe():
           "operativa del dato sea idéntica; es una limitación. La repetición sin 2026 está en `validacion/analisis_extra2.py`.",
           "", "## Rezagos en series discontinuas",
           "Los rezagos se calculan solo dentro de cada año, sobre una rejilla de semanas: un hueco produce un vacío y la fila se descarta.",
-          f"Comprobación: **{rezagos_invalidos(d, D)} filas** usan rezagos que cruzan un hueco o un cambio de año."]
+          f"Comprobación: **{rezagos_invalidos(d, D)} filas** usan rezagos que cruzan un hueco o un cambio de año.",
+          "Consecuencia: como rezagos y horizontes no cruzan el cambio de año, no se evalúan las transiciones diciembre-enero.",
+          "", "## Procedencia de los valores",
+          "Los valores provienen de boletines publicados (gráficos de canal endémico en 2017, 2019 y 2024; resumen semanal en 2018; "
+          "boletines SUIS en 2026), no de una base de microdatos; pueden contener errores de transcripción. Las semanas con discrepancia "
+          "se contrastaron con las variaciones porcentuales publicadas (ver notas). No se pudo confirmar que la definición de caso del SUIS sea idéntica a la del SNIS-VE."]
     (BASE / "docs" / "DATOS.md").write_text("\n".join(L) + "\n", encoding="utf-8")
 
 

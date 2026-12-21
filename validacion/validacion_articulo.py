@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validación del artículo Bolivia Salud IA (IRAs, Random Forest).
+"""Validación del artículo Cronostico (IRAs, Random Forest).
 Reproduce: pronóstico a 1 semana, alerta a 1-4 semanas, líneas base, ablación,
 bootstrap por bloques y calibración. Validación PRINCIPAL: cronológica
 (walk-forward). Complementaria: dejar un año fuera (LOYO) con purga.
