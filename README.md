@@ -1,4 +1,4 @@
-# Bolivia Salud IA
+# Bolivia Salud
 
 Panel local de vigilancia y pronóstico de infecciones respiratorias agudas (IRAs) en Bolivia con Random Forest.
 
