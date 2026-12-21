@@ -1,0 +1,221 @@
+semana,departamento,casos_ira
+19,Chuquisaca,7370.0
+20,Chuquisaca,6071.0
+21,Chuquisaca,5229.0
+22,Chuquisaca,5207.0
+23,Chuquisaca,7607.0
+24,Chuquisaca,6526.0
+25,Chuquisaca,5963.0
+26,Chuquisaca,5548.0
+27,Chuquisaca,7226.0
+28,Chuquisaca,6129.0
+29,Chuquisaca,5004.0
+30,Chuquisaca,4429.0
+31,Chuquisaca,4716.0
+32,Chuquisaca,6604.0
+33,Chuquisaca,5094.0
+34,Chuquisaca,5934.0
+35,Chuquisaca,5857.0
+36,Chuquisaca,7019.0
+37,Chuquisaca,6667.0
+38,Chuquisaca,7357.0
+39,Chuquisaca,5586.0
+40,Chuquisaca,8314.0
+19,La Paz,17723.0
+20,La Paz,15079.0
+21,La Paz,11517.0
+22,La Paz,9018.0
+23,La Paz,11318.0
+24,La Paz,11146.0
+25,La Paz,10919.0
+26,La Paz,11742.0
+27,La Paz,13670.0
+28,La Paz,11915.0
+29,La Paz,13253.0
+30,La Paz,12275.0
+31,La Paz,11040.0
+32,La Paz,15035.0
+33,La Paz,13941.0
+34,La Paz,15720.0
+35,La Paz,15365.0
+36,La Paz,14730.0
+37,La Paz,16984.0
+38,La Paz,17919.0
+39,La Paz,18859.0
+40,La Paz,24233.0
+19,Cochabamba,16308.0
+20,Cochabamba,15494.0
+21,Cochabamba,14992.0
+22,Cochabamba,12051.0
+23,Cochabamba,15595.0
+24,Cochabamba,15316.0
+25,Cochabamba,13409.0
+26,Cochabamba,13484.0
+27,Cochabamba,14665.0
+28,Cochabamba,12936.0
+29,Cochabamba,11615.0
+30,Cochabamba,10117.0
+31,Cochabamba,7705.0
+32,Cochabamba,9598.0
+33,Cochabamba,11209.0
+34,Cochabamba,12852.0
+35,Cochabamba,11557.0
+36,Cochabamba,13103.0
+37,Cochabamba,12008.0
+38,Cochabamba,12284.0
+39,Cochabamba,11828.0
+40,Cochabamba,14787.0
+19,Oruro,6214.0
+20,Oruro,6209.0
+21,Oruro,5559.0
+22,Oruro,4488.0
+23,Oruro,6241.0
+24,Oruro,6099.0
+25,Oruro,5326.0
+26,Oruro,4997.0
+27,Oruro,5285.0
+28,Oruro,4439.0
+29,Oruro,4185.0
+30,Oruro,4100.0
+31,Oruro,3130.0
+32,Oruro,4598.0
+33,Oruro,4345.0
+34,Oruro,4870.0
+35,Oruro,5048.0
+36,Oruro,5542.0
+37,Oruro,6059.0
+38,Oruro,6023.0
+39,Oruro,5953.0
+40,Oruro,6380.0
+19,Potosí,12219.0
+20,Potosí,10831.0
+21,Potosí,9552.0
+22,Potosí,8195.0
+23,Potosí,10809.0
+24,Potosí,9499.0
+25,Potosí,8515.0
+26,Potosí,7167.0
+27,Potosí,9002.0
+28,Potosí,7550.0
+29,Potosí,7222.0
+30,Potosí,7056.0
+31,Potosí,6388.0
+32,Potosí,9525.0
+33,Potosí,7921.0
+34,Potosí,8319.0
+35,Potosí,8313.0
+36,Potosí,10351.0
+37,Potosí,10305.0
+38,Potosí,9615.0
+39,Potosí,7928.0
+40,Potosí,11695.0
+19,Tarija,6981.0
+20,Tarija,6755.0
+21,Tarija,6757.0
+22,Tarija,5418.0
+23,Tarija,6732.0
+24,Tarija,6115.0
+25,Tarija,5851.0
+26,Tarija,5887.0
+27,Tarija,6248.0
+28,Tarija,5351.0
+29,Tarija,4783.0
+30,Tarija,4778.0
+31,Tarija,3955.0
+32,Tarija,5731.0
+33,Tarija,5369.0
+34,Tarija,6777.0
+35,Tarija,6190.0
+36,Tarija,6971.0
+37,Tarija,6722.0
+38,Tarija,6632.0
+39,Tarija,5978.0
+40,Tarija,5609.0
+19,Santa Cruz,15972.0
+20,Santa Cruz,16881.0
+21,Santa Cruz,18591.0
+22,Santa Cruz,15157.0
+23,Santa Cruz,16603.0
+24,Santa Cruz,15270.0
+25,Santa Cruz,14770.0
+26,Santa Cruz,12521.0
+27,Santa Cruz,16344.0
+28,Santa Cruz,12837.0
+29,Santa Cruz,11285.0
+30,Santa Cruz,11748.0
+31,Santa Cruz,8957.0
+32,Santa Cruz,14560.0
+33,Santa Cruz,15106.0
+34,Santa Cruz,21239.0
+35,Santa Cruz,16446.0
+36,Santa Cruz,16777.0
+37,Santa Cruz,17332.0
+38,Santa Cruz,11120.0
+39,Santa Cruz,13295.0
+40,Santa Cruz,13687.0
+19,Beni,3288.0
+20,Beni,3880.0
+21,Beni,3566.0
+22,Beni,2533.0
+23,Beni,3111.0
+24,Beni,2647.0
+25,Beni,2550.0
+26,Beni,2584.0
+27,Beni,2375.0
+28,Beni,2296.0
+29,Beni,2730.0
+30,Beni,2755.0
+31,Beni,1851.0
+32,Beni,2912.0
+33,Beni,2625.0
+34,Beni,2983.0
+35,Beni,2492.0
+36,Beni,2725.0
+37,Beni,2889.0
+38,Beni,2708.0
+39,Beni,2478.0
+40,Beni,2170.0
+19,Pando,956.0
+20,Pando,1007.0
+21,Pando,1069.0
+22,Pando,793.0
+23,Pando,844.0
+24,Pando,919.0
+25,Pando,958.0
+26,Pando,798.0
+27,Pando,981.0
+28,Pando,793.0
+29,Pando,899.0
+30,Pando,930.0
+31,Pando,616.0
+32,Pando,1087.0
+33,Pando,885.0
+34,Pando,1129.0
+35,Pando,838.0
+36,Pando,935.0
+37,Pando,980.0
+38,Pando,825.0
+39,Pando,976.0
+40,Pando,1002.0
+19,Total Bolivia,87031.0
+20,Total Bolivia,82207.0
+21,Total Bolivia,76832.0
+22,Total Bolivia,62860.0
+23,Total Bolivia,78860.0
+24,Total Bolivia,73537.0
+25,Total Bolivia,68261.0
+26,Total Bolivia,64728.0
+27,Total Bolivia,75796.0
+28,Total Bolivia,64246.0
+29,Total Bolivia,60976.0
+30,Total Bolivia,58188.0
+31,Total Bolivia,48358.0
+32,Total Bolivia,69650.0
+33,Total Bolivia,66495.0
+34,Total Bolivia,79823.0
+35,Total Bolivia,72106.0
+36,Total Bolivia,78153.0
+37,Total Bolivia,79946.0
+38,Total Bolivia,74483.0
+39,Total Bolivia,72881.0
+40,Total Bolivia,87877.0
