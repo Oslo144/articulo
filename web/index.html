@@ -1,0 +1,86 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Cronóstico · Vigilancia de IRAs</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="/vendor/bootstrap-icons.min.css">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f3f6fa;--card:#fff;--tx:#14233a;--mut:#5f6f86;--bd:#dde4ee;--ac:#0e7c86;--ac2:#e4572e;--hd:#0b3a5b;--ok:#2e8b57;--wa:#d9a000;--ko:#c93a3a}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1520;--card:#15202e;--tx:#e6edf6;--mut:#93a4bb;--bd:#26364a;--ac:#35b6c2;--ac2:#ff7a52;--hd:#07263b}}
+:root[data-theme="dark"]{--bg:#0d1520;--card:#15202e;--tx:#e6edf6;--mut:#93a4bb;--bd:#26364a;--ac:#35b6c2;--ac2:#ff7a52;--hd:#07263b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--hd);color:#fff;padding:18px 20px}header h1{margin:0;font-size:1.25rem}header p{margin:2px 0 0;opacity:.8;font-size:.85rem}
+.tag{float:right;background:#ffffff22;padding:3px 10px;border-radius:99px;font-size:.8rem}
+main{max-width:1050px;margin:0 auto;padding:16px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 16px}
+.k small{color:var(--mut);display:block}.k b{font-size:1.7rem}.k span{font-size:.82rem;color:var(--mut)}
+.up{color:var(--ko)}h2{font-size:1rem;margin:22px 0 8px}
+svg{width:100%;height:auto;display:block}.sc{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:520px}th,td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--bd)}th:first-child,td:first-child{text-align:left}th{color:var(--mut);font-weight:600}
+.b{padding:2px 9px;border-radius:99px;font-size:.78rem;font-weight:600;color:#fff}.alto{background:var(--ko)}.medio{background:var(--wa)}.bajo{background:var(--ok)}
+.note{color:var(--mut);font-size:.8rem;margin-top:8px}.m{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--bd)}.m:last-child{border:0}
+form{display:flex;flex-wrap:wrap;gap:8px;align-items:end}label{font-size:.78rem;color:var(--mut);display:flex;flex-direction:column;gap:2px}input{padding:7px 9px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);width:120px;font:inherit}button{padding:9px 16px;border:0;border-radius:8px;background:var(--ac);color:#fff;font:inherit;font-weight:600;cursor:pointer}button:disabled{opacity:.5}#msg{font-size:.85rem;margin-top:8px}
+h2::before{font-family:bootstrap-icons;font-weight:400;margin-right:.5rem;color:var(--ac,#0f766e);vertical-align:-.1em}#t1::before{content:"\f3f2"}#t2::before{content:"\f3e8"}#t4::before{content:"\f4fa"}#t3::before{content:"\f580"}#t5::before{content:"\f800"}#rt2::before{content:"\f774"}#vt::before{content:"\f827"}</style></head><body>
+<header><span class="tag" id="se">Cargando…</span><h1><i class="bi bi-lungs-fill"></i> Cronóstico · Vigilancia y pronóstico de IRAs</h1><p>Modelo Random Forest sobre datos de vigilancia epidemiológica (SNIS-VE / SUIS) · base de datos SQLite local</p></header>
+<main>
+<div class="grid" id="kpi"></div>
+<h2 id="t1"></h2>
+<div class="card sc"><svg id="ch" viewBox="0 0 760 300" role="img" aria-label="Casos semanales de IRAs y pronóstico"></svg>
+<p class="note" id="n1"></p></div>
+<h2 id="t2"></h2>
+<div class="card sc"><table id="tb"></table>
+<p class="note">Estado referencial: casos de la última semana frente al promedio de las 7 semanas previas (alto ≥ +15 %, medio +5 % a +15 %, bajo en el resto). No es el canal endémico oficial.</p></div>
+<h2 id="t4">Agregar una semana nueva</h2>
+<div class="card"><form id="fm"><label>Año<input name="anio" type="number" required></label><label>Semana<input name="semana" type="number" min="1" max="53" required></label><label>Casos de IRAs<input name="casos" type="number" required></label><button id="bt">Guardar y recalcular</button></form>
+<p id="msg" class="note">Guarda el dato en la base de datos, reentrena el modelo y actualiza el pronóstico (tarda unos 30 a 60 segundos).</p></div>
+<h2 id="t3"></h2>
+<div class="grid" id="mt"></div>
+<style>select{padding:7px 9px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}.w{display:inline-block;padding:1px 8px;border-radius:99px;font-size:.75rem;font-weight:600;color:#fff;background:var(--wa);margin-left:6px}</style>
+<h2 id="t5">Otras enfermedades respiratorias</h2>
+<div class="card"><p class="note" style="margin-top:0">Las IRAs de este panel son infecciones agudas de vías respiratorias altas sin neumonía (CIE-10: J00 a J06). El boletín no las divide por diagnóstico: las neumonías y los virus se vigilan por separado. Estas series son informativas y no alimentan al modelo de pronóstico.</p>
+<label>Neumonías por semana · año<select id="rsel"></select></label>
+<div class="sc"><svg id="rch" viewBox="0 0 760 240" role="img" aria-label="Casos semanales de neumonías"></svg></div>
+<p class="note" id="rnote"></p></div>
+<h2 id="rt2"></h2>
+<div class="card sc"><table id="rtb"></table><p class="note">Estado referencial: casos de la última semana frente al promedio de las 7 semanas previas. No es el canal endémico oficial.</p></div>
+<h2 id="vt"></h2>
+<div class="card sc"><table id="vtb"></table><p class="note">Casos confirmados acumulados del año hasta la semana de corte. No es una serie semanal, por eso no se grafica ni se usa en el modelo.</p></div>
+<p class="note">Limitaciones: pocos años con huecos (faltan 2020–2023 y 2025), 2026 proviene de SUIS el pronóstico de casos es solo a 1 semana (alerta a 1-4). Herramienta de apoyo, no alerta oficial.</p>
+</main>
+<script>
+const f=n=>Math.round(n).toLocaleString("es-BO"),c1=n=>n.toFixed(1).replace(".",",");
+function pintar(D){const y=D.y,l=y.length,p=y[l-1],q=y[l-2],v=100*(p/q-1),F=D.f,wf=F.semana;
+document.getElementById("se").textContent="Semana "+D.semana+" · "+D.anio;
+document.getElementById("kpi").innerHTML=[["Casos de IRAs (SE"+D.semana+")",f(p),"vs "+f(q)+" la semana previa"],["Variación semanal",'<span class="'+(v>0?"up":"")+'">'+(v>0?'<i class="bi bi-caret-up-fill"></i> ':'<i class="bi bi-caret-down-fill"></i> ')+c1(v)+" %</span>",v>0?"Tendencia ascendente":"Tendencia descendente"],["Pronóstico SE"+wf,f(F.p),"Intervalo 80 %: "+f(F.lo)+" a "+f(F.hi)],["Alerta a 1 semana",Math.round(100*F.p_alerta)+" %","Superar "+f(F.umbral)+" (+10 % sobre 3 sem.) · a 2, 3 y 4 sem.: "+F.probs.slice(1).map(v=>Math.round(100*v)+" %").join(", ")]].map(k=>`<div class="card k"><small>${k[0]}</small><b>${k[1]}</b><br><span>${k[2]}</span></div>`).join("");
+document.getElementById("t1").textContent="Curva epidémica nacional "+D.anio+" y pronóstico a 1 semana";
+document.getElementById("n1").textContent="Línea: casos reales. Punto naranja: pronóstico de la SE"+wf+" con intervalo del 80 %."+(D.prensa?" Punto hueco: dato del boletín oficial de esa semana (provisional), aún no incorporado al modelo.":"");
+document.getElementById("t2").textContent="Comportamiento departamental (SE "+D.sd+", "+D.ad+")";
+const M=D.m,d2=v=>v.toFixed(2).replace(".",",");document.getElementById("t3").textContent="Desempeño del modelo (validación cronológica, n = "+M.n+" semanas a 1 semana)";
+const dif=(r,k)=>r["ic_"+k][0]>0?"mejor":r["ic_"+k][1]<0?"peor":"sin diferencia clara";
+document.getElementById("mt").innerHTML=`<div class="card"><div class="m"><span>Error medio (MAE) a 1 semana</span><b>${f(M.mae)} casos</b></div><div class="m"><span>Persistencia</span><b>${f(M.base)} casos</b></div><div class="m"><span>Diferencia (IC 95 %)</span><b>${f(M.mae_ic[0])} a ${f(M.mae_ic[1])}</b></div><div class="m"><span>Acierto sube/baja</span><b>${Math.round(M.acc)} %</b></div></div><div class="card sc" style="grid-column:1/-1"><table><tr><th>AUC de la alerta</th><th>Random Forest</th><th>Regla estacional</th><th>Regresión logística</th><th>Persistencia</th></tr>${M.h.map(r=>`<tr><td>a ${r.h} sem.</td><td>${d2(r.rf)}</td><td>${d2(r.est)}<br><small>RF ${dif(r,"est")}</small></td><td>${d2(r.log)}<br><small>RF ${dif(r,"log")}</small></td><td>${d2(r.per)}<br><small>RF ${dif(r,"per")}</small></td></tr>`).join("")}</table><p class="note">Comparación con IC 95 % por bootstrap por bloques. No se afirma superioridad donde el intervalo incluye el cero.</p></div><div class="card sc" style="grid-column:1/-1"><table><tr><th>Calibración (RF sin balancear)</th><th>Brier</th><th>Brier de referencia</th><th>Pendiente (ideal 1)</th><th>Intercepto (ideal 0)</th></tr>${M.h.map(r=>`<tr><td>a ${r.h} sem.</td><td>${d2(r.brier)}</td><td>${d2(r.brier_ref)}</td><td>${d2(r.pendiente)}</td><td>${d2(r.intercepto)}</td></tr>`).join("")}</table><p class="note">La calibración es moderada: las probabilidades son orientativas, no riesgos exactos.</p></div>`;
+const W=760,H=300,L=56,R=20,T=16,B=36,w0=D.w[0],x=w=>L+(w-w0)/(wf-w0)*(W-L-R),all=y.concat([F.lo,F.hi,D.prensa||p]),mn=Math.floor(Math.min(...all)/10000)*10000-10000,mx=Math.ceil(Math.max(...all)/10000)*10000+10000,Y=c=>T+(1-(c-mn)/(mx-mn))*(H-T-B);let s="";
+for(let c=mn;c<=mx;c+=20000)s+=`<line x1="${L}" x2="${W-R}" y1="${Y(c)}" y2="${Y(c)}" stroke="var(--bd)"/><text x="${L-6}" y="${Y(c)+4}" text-anchor="end" font-size="11" fill="var(--mut)">${c/1000}k</text>`;
+for(let w=w0;w<=wf;w+=3)s+=`<text x="${x(w)}" y="${H-12}" text-anchor="middle" font-size="11" fill="var(--mut)">${w}</text>`;
+const xl=x(D.semana);s+=`<path d="M${xl},${Y(F.lo)}L${x(wf)},${Y(F.lo)}L${x(wf)},${Y(F.hi)}L${xl},${Y(F.hi)}Z" fill="var(--ac2)" opacity=".15"/><polyline fill="none" stroke="var(--ac)" stroke-width="2.5" points="${D.w.map((w,i)=>x(w)+","+Y(y[i])).join(" ")}"/><line x1="${xl}" y1="${Y(p)}" x2="${x(wf)}" y2="${Y(F.p)}" stroke="var(--ac2)" stroke-width="2" stroke-dasharray="5 4"/><line x1="${x(wf)}" x2="${x(wf)}" y1="${Y(F.lo)}" y2="${Y(F.hi)}" stroke="var(--ac2)" stroke-width="2"/><circle cx="${x(wf)}" cy="${Y(F.p)}" r="6" fill="var(--ac2)"/><circle cx="${xl}" cy="${Y(p)}" r="4" fill="var(--ac)"/>`;
+if(D.prensa)s+=`<circle cx="${x(wf)}" cy="${Y(D.prensa)}" r="5" fill="none" stroke="var(--tx)" stroke-width="2"/>`;
+s+=`<text x="${W/2}" y="${H-1}" text-anchor="middle" font-size="11" fill="var(--mut)">Semana epidemiológica</text>`;document.getElementById("ch").innerHTML=s;
+document.getElementById("tb").innerHTML="<tr><th>Departamento</th><th>Casos SE"+D.sd+"</th><th>Semana previa</th><th>Acum. "+D.ad+"</th><th>vs prom. 7 sem.</th><th>Estado</th></tr>"+D.dep.map(r=>`<tr><td>${r.d}</td><td>${f(r.a)}</td><td>${f(r.p)}</td><td>${f(r.c)}</td><td>${(r.r>0?"+":"")+c1(r.r)} %</td><td><span class="b ${r.e}">${r.e[0].toUpperCase()+r.e.slice(1)}</span></td></tr>`).join("");
+const fm=document.getElementById("fm");if(!fm.anio.value){fm.anio.value=wf>52?D.anio+1:D.anio;fm.semana.value=wf}}
+fetch("/api/datos").then(r=>r.json()).then(d=>{if(d.error)throw d.error;pintar(d)}).catch(e=>document.getElementById("se").textContent="Error: "+e);
+document.getElementById("fm").onsubmit=async e=>{e.preventDefault();const b=document.getElementById("bt"),m=document.getElementById("msg"),o=Object.fromEntries(new FormData(e.target));b.disabled=true;m.textContent="Guardando y reentrenando el modelo… espera un momento.";
+try{const r=await fetch("/api/semana",{method:"POST",body:JSON.stringify(o)}),d=await r.json();if(d.error)throw d.error;pintar(d);e.target.casos.value="";e.target.semana.value=d.f.semana;m.textContent="Listo: dato guardado y pronóstico actualizado."}catch(x){m.textContent="Error: "+x}b.disabled=false};
+</script><script>
+fetch("/api/respiratorio").then(r=>r.json()).then(R=>{if(R.error)throw R.error;
+const f=n=>Math.round(n).toLocaleString("es-BO"),c1=n=>n.toFixed(1).replace(".",","),S=R.neumonia,an=Object.keys(S).sort(),sel=document.getElementById("rsel");
+sel.innerHTML=an.map(a=>`<option value="${a}">${a}</option>`).join("");sel.value=an[an.length-1];
+function dibujar(){const s=S[sel.value],w=s.w,y=s.y,W=760,H=240,L=56,Rr=20,T=14,B=34,w0=w[0],w1=w[w.length-1],mx=Math.ceil(Math.max(...y)/500)*500,x=k=>L+(k-w0)/Math.max(1,w1-w0)*(W-L-Rr),Y=v=>T+(1-v/mx)*(H-T-B),paso=Math.max(1,Math.round((w1-w0)/12));let g="";
+for(let c=0;c<=mx;c+=500)g+=`<line x1="${L}" x2="${W-Rr}" y1="${Y(c)}" y2="${Y(c)}" stroke="var(--bd)"/><text x="${L-6}" y="${Y(c)+4}" text-anchor="end" font-size="11" fill="var(--mut)">${f(c)}</text>`;
+for(let k=w0;k<=w1;k+=paso)g+=`<text x="${x(k)}" y="${H-14}" text-anchor="middle" font-size="11" fill="var(--mut)">${k}</text>`;
+g+=`<polyline fill="none" stroke="var(--ac)" stroke-width="2.5" points="${w.map((k,i)=>x(k)+","+Y(y[i])).join(" ")}"/><text x="${W/2}" y="${H-1}" text-anchor="middle" font-size="11" fill="var(--mut)">Semana epidemiológica</text>`;
+document.getElementById("rch").innerHTML=g;
+document.getElementById("rnote").innerHTML="Fuente: "+s.fuente+(s.validada?"":'<span class="w">serie no validada</span>')+(s.nota?"<br>Nota: "+s.nota:"")}
+sel.onchange=dibujar;dibujar();
+document.getElementById("rt2").textContent=R.dep.length?"Neumonías por departamento (SE "+R.sd+", "+R.ad+")":"";
+document.getElementById("rtb").innerHTML=R.dep.length?"<tr><th>Departamento</th><th>Casos SE"+R.sd+"</th><th>Semana previa</th><th>vs prom. 7 sem.</th></tr>"+R.dep.map(r=>`<tr><td>${r.d}</td><td>${f(r.a)}</td><td>${f(r.p)}</td><td>${(r.r>0?"+":"")+c1(r.r)} %</td></tr>`).join(""):"";
+const V=R.virus;document.getElementById("vt").textContent=V?"Virus respiratorios confirmados · acumulado "+V.anio+" hasta la SE "+V.corte:"";
+document.getElementById("vtb").innerHTML=V?"<tr><th>Departamento</th><th>Influenza A(H3N2)</th><th>Influenza A(H1N1)</th><th>VRS</th><th>Influenza B</th><th>Parainfluenza</th><th>Total</th></tr>"+V.filas.concat([Object.assign({d:"<b>Bolivia</b>"},V.total)]).map(r=>`<tr><td>${r.d}</td><td>${f(r.influenza_a_h3n2)}</td><td>${f(r.influenza_a_h1n1)}</td><td>${f(r.vrs)}</td><td>${f(r.influenza_b)}</td><td>${f(r.parainfluenza)}</td><td>${f(r.total)}</td></tr>`).join(""):""}).catch(e=>{console.error(e)});
+</script></body></html>
